@@ -5,6 +5,7 @@ import {
   Outlet,
   Scripts,
   ScrollRestoration,
+  type MetaFunction,
 } from "react-router";
 import "./app.css";
 import React from "react";
@@ -12,6 +13,14 @@ import type {Route} from "../../.react-router/types/src/app/+types/root";
 import {Header} from "~/widgets/header";
 import {Footer} from "~/widgets/footer";
 import favicon from "/src/shared/assets/icons/favicon.png"
+import {createPageMeta} from "~/shared/lib/seo/createPageMeta";
+
+export const meta: MetaFunction = () => createPageMeta({
+  title: "NowaNews | Latest News Across Every Category",
+  description: "NowaNews is a responsive news aggregator with category feeds and search across AI, business, culture, entertainment, and health.",
+  path: "/",
+  image: "/og/homepage.png",
+})
 
 export const links: Route.LinksFunction = () => [
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -34,16 +43,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <Meta />
         <Links />
-        <title>NowaNews</title>
-        <meta name="theme-color" content="#f472b6" />
-        <meta name="description" content="NowaNews is a responsive news aggregator with category feeds and search." />
-        <meta property="og:type" content="website" />
-        <meta property="og:site_name" content="NowaNews" />
-        <meta property="og:title" content="NowaNews" />
-        <meta property="og:description" content="Daily news across AI, business, culture, entertainment, and health." />
-        <meta property="og:url" content="https://nowanews.vercel.app" />
-        <meta name="twitter:card" content="summary" />
-        <link rel="canonical" href="https://nowanews.vercel.app" />
         <link
           rel="icon"
           href={favicon}

@@ -1,17 +1,16 @@
-
-import { CategoriesSectionsList } from "~/widgets/categories-sections";
+import {type MetaFunction} from "react-router";
+import {CategoriesSectionsList} from "~/widgets/categories-sections";
 import HeroSection from "~/widgets/hero-section";
-import type {Route} from "../../.react-router/types/src/app/+types/root";
+import {createPageMeta} from "~/shared/lib/seo/createPageMeta";
 
-export function meta({}: Route.MetaArgs) {
-  return [
-    { title: "NowaNews" },
-    { name: "description", content: "Here you can find all news around the world." },
-  ];
-}
+export const meta: MetaFunction = () => createPageMeta({
+  title: "NowaNews | Latest News Across Every Category",
+  description: "Read the latest news and category highlights from AI, business, culture, entertainment, and health on NowaNews.",
+  path: "/",
+  image: "/og/homepage.png",
+})
 
 export default function Home() {
-
   return (
     <>
       <main className="xl:mt-8 lg:mt-6 mt-4">
@@ -20,5 +19,5 @@ export default function Home() {
         <CategoriesSectionsList />
       </main>
     </>
-  );
+  )
 }

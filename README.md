@@ -26,6 +26,7 @@ NowaNews is a responsive news aggregator built with React Router in framework mo
 - Dedicated pages for `ai`, `business`, `culture`, `entertainment`, and `health`
 - Debounced search with “load more” pagination and optional category filtering
 - Image loading fallbacks and a dark-mode-aware responsive UI
+- Per-page SEO metadata with custom titles, descriptions, canonical URLs, and Open Graph images
 - API credentials are kept server-side and exposed through local API routes only
 
 ## Tech stack
