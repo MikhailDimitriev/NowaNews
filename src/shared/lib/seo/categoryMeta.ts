@@ -18,7 +18,7 @@ const CATEGORY_META: Record<Categories, PageMetaOptions> = {
     title: "Business News | NowaNews",
     description: "Follow the newest business news, company updates, markets, and economy stories on NowaNews.",
     path: "/category=business",
-    image: "/og/business-category.png",
+    image: businessIcon,
   },
   culture: {
     title: "Culture News | NowaNews",
