@@ -26,8 +26,33 @@ NowaNews is a responsive news aggregator built with React Router in framework mo
 - Dedicated pages for `ai`, `business`, `culture`, `entertainment`, and `health`
 - Debounced search with “load more” pagination and optional category filtering
 - Image loading fallbacks and a dark-mode-aware responsive UI
-- Per-page SEO metadata with custom titles, descriptions, canonical URLs, and Open Graph images
+- Per-page SEO metadata with custom titles, descriptions, canonical URLs, and Open Graph images for every route
 - API credentials are kept server-side and exposed through local API routes only
+
+## SEO
+
+SEO is configured for every page, not only for the root layout. Each route module exports its own `meta` function with a unique title, description, canonical URL, Open Graph tags, and Twitter card tags.
+
+| Page | Route | Open Graph image |
+| --- | --- | --- |
+| Home | `/` | `public/og/homepage.png` |
+| AI | `/category=ai` | `public/og/ai-category.png` |
+| Business | `/category=business` | `public/og/business-category.png` |
+| Culture | `/category=culture` | `public/og/culture-category.png` |
+| Entertainment | `/category=entertainment` | `public/og/entertainment-category.png` |
+| Health | `/category=health` | `public/og/health-category.png` |
+
+Generated tags include:
+
+- `title` and `meta name="description"`
+- `meta name="theme-color"`
+- `link rel="canonical"`
+- `og:type`, `og:site_name`, `og:title`, `og:description`, `og:url`, `og:image`, and `og:image:alt`
+- `twitter:card`, `twitter:title`, `twitter:description`, and `twitter:image`
+
+The shared logic lives in `src/shared/lib/seo/createPageMeta.ts` and `src/shared/lib/seo/categoryMeta.ts`. The production domain is defined in `src/shared/constants/seo.ts`; update `SITE_URL` there when deploying to another domain.
+
+Open Graph images are served from `public/og/`. After changing them, redeploy the app so the new images become publicly available.
 
 ## Tech stack
 
@@ -51,6 +76,13 @@ src/
   features/   # user-facing features (search behavior, section headers)
   entities/   # reusable domain entities and UI (article, news cards, stores)
   shared/     # utilities, constants, reusable UI, assets
+```
+
+Root-level asset folders:
+
+```txt
+docs/screenshots/   # screenshots used in this README
+public/og/          # publicly served Open Graph images
 ```
 
 ## Getting started
