@@ -1,1 +1,1 @@
-export const BASE_URL = "https://noozra.com/api"
+export const PROXY_BASE_URL = "/api"

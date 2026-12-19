@@ -4,17 +4,15 @@ import {
   type DataFetch,
   mapArticleDTO
 } from "~/entities/article";
-import {BASE_URL} from "~/shared/constants/api";
+import {PROXY_BASE_URL} from "~/shared/constants/api";
 
 export const getSearchedArticles = async (query: string, limit: number, category?: Categories): Promise<Article[]> => {
+  const params = new URLSearchParams({q: query, limit: String(limit)})
+  if (category) params.set("category", category)
+
   const response = await fetch(
-    `${BASE_URL}/search?q=${query}&limit=${limit}${category ? `&category=${category}` : ``}`,
-    {
-      method: "GET",
-      headers: {
-        "Authorization": "Bearer nk_iJLbsAqKQx6x3sisO5ZMxfcdnX9-rEdbvTpFMI0BEjE",
-      }
-    })
+    `${PROXY_BASE_URL}/search?${params}`,
+    {method: "GET"})
 
   if(!response.ok) throw new Error("Failed to fetch data.")
 

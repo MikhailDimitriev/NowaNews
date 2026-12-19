@@ -1,5 +1,4 @@
 import { useState } from "react";
-import {Link} from "react-router";
 import {checkIfImageLoaded} from "~/shared/lib/utils/checkIfImageLoaded";
 import type {
   NewsCardProps
@@ -10,13 +9,13 @@ const NewsCategoryCard = ({ src, imageUrl, title, publishedAt }: NewsCardProps )
 
   return (
     <article>
-      <Link to={src} className="flex justify-start gap-3 xl:gap-6">
+      <a href={src} target="_blank" rel="noopener noreferrer" className="flex justify-start gap-3 xl:gap-6">
         <img
           onLoad={() => setImageLoaded(true)}
           onError={() => setImageLoaded(false)}
           className="object-cover w-1/3 h-30 sm:w-60 xl:h-40 xl:w-80 aspect-2/1 rounded-2xl"
           src={checkIfImageLoaded(imageLoaded, imageUrl)}
-          alt="News image"
+          alt={title}
           width="320"
         />
         <div className="w-100 flex flex-col justify-between gap-4">
@@ -25,7 +24,7 @@ const NewsCategoryCard = ({ src, imageUrl, title, publishedAt }: NewsCardProps )
           </h3>
           <p className="text-gray-500">{publishedAt}</p>
         </div>
-      </Link>
+      </a>
     </article>
   );
 };

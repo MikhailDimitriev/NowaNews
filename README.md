@@ -1,87 +1,149 @@
-# Welcome to React Router!
+# NowaNews
 
-A modern, production-ready template for building full-stack React applications using React Router.
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-black?logo=vercel)](https://nowanews.vercel.app)
+[![React](https://img.shields.io/badge/React-19-blue?logo=react)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-strict-blue?logo=typescript)](https://www.typescriptlang.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow)](./LICENSE)
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/remix-run/react-router-templates/tree/main/default)
+**Live demo:** [https://nowanews.vercel.app](https://nowanews.vercel.app)
+
+NowaNews is a responsive news aggregator built with React Router in framework mode. It shows a highlighted recent-news hero, category feeds, and debounced search across all articles or inside the selected category.
+
+## Screenshots
+
+### Home page
+
+![NowaNews home page](docs/screenshots/homepage.png)
+
+### Business category page
+
+![NowaNews business category page](docs/screenshots/business-category.png)
 
 ## Features
 
-- 🚀 Server-side rendering
-- ⚡️ Hot Module Replacement (HMR)
-- 📦 Asset bundling and optimization
-- 🔄 Data loading and mutations
-- 🔒 TypeScript by default
-- 🎉 TailwindCSS for styling
-- 📖 [React Router docs](https://reactrouter.com/)
+- Server-side rendering with React Router framework mode
+- Recent news hero section and category previews on the home page
+- Dedicated pages for `ai`, `business`, `culture`, `entertainment`, and `health`
+- Debounced search with “load more” pagination and optional category filtering
+- Image loading fallbacks and a dark-mode-aware responsive UI
+- API credentials are kept server-side and exposed through local API routes only
 
-## Getting Started
+## Tech stack
+
+- React 19, React Router 8 (framework mode / SSR)
+- TypeScript (strict mode)
+- Zustand for client state
+- Tailwind CSS v4
+- Vite
+- Noozra News API
+- Docker / Node.js for deployment
+
+## Project structure
+
+The codebase follows a Feature-Sliced Design-inspired structure:
+
+```txt
+src/
+  app/        # app entry, root layout, routes, API resource routes
+  pages/      # route-level pages
+  widgets/    # large composite blocks (header, footer, hero, sections)
+  features/   # user-facing features (search behavior, section headers)
+  entities/   # reusable domain entities and UI (article, news cards, stores)
+  shared/     # utilities, constants, reusable UI, assets
+```
+
+## Getting started
+
+### Prerequisites
+
+- Node.js 22+ (Node 24 or newer recommended; Docker image uses Node 24)
+- npm
+- A Noozra API key
 
 ### Installation
-
-Install the dependencies:
 
 ```bash
 npm install
 ```
 
-### Development
+Copy the environment example and fill in your API key:
 
-Start the development server with HMR:
+```bash
+cp .env.example .env
+```
+
+### Environment variables
+
+| Variable | Required | Description |
+| --- | --- | --- |
+| `NOOZRA_API_KEY` | Yes | Bearer token used only by server-side API routes. Never expose it with a `VITE_` prefix. |
+| `NOOZRA_API_BASE_URL` | No | Upstream API base URL. Defaults to `https://noozra.com/api`. |
+
+How to get a key:
+
+1. Open the Noozra API provider documentation/account page.
+2. Create or copy an API key.
+3. Put it into `.env` locally, or into your hosting provider’s environment variables (for example Vercel -> Project Settings -> Environment Variables).
+
+`.env` is gitignored. Do not commit API keys.
+
+### Development
 
 ```bash
 npm run dev
 ```
 
-Your application will be available at `http://localhost:5173`.
+The app will be available at `http://localhost:5173`.
 
-## Building for Production
-
-Create a production build:
+### Production build
 
 ```bash
 npm run build
+npm run start
+```
+
+### Typecheck
+
+```bash
+npm run typecheck
+```
+
+### Docker
+
+```bash
+docker build -t nowanews .
+docker run --env-file .env -p 3000:3000 nowanews
 ```
 
 ## Deployment
 
-### Docker Deployment
+The production app is deployed on Vercel: [https://nowanews.vercel.app](https://nowanews.vercel.app).
 
-To build and run using Docker:
+To deploy your own copy:
 
-```bash
-docker build -t my-app .
+1. Push the repository to GitHub/GitLab.
+2. Import it in Vercel as a framework project.
+3. Add `NOOZRA_API_KEY` (and optionally `NOOZRA_API_BASE_URL`) to Environment Variables.
+4. Use the standard React Router commands: `npm run build` and `npm run start`.
+5. Redeploy after changing environment variables.
 
-# Run the container
-docker run -p 3000:3000 my-app
+## Known limitations
+
+- The app depends on a third-party news API; availability, rate limits, and article quality are outside this project’s control.
+- Articles open on the original publisher website; the app does not host article content.
+- Search is client-triggered and not persisted in the URL.
+- There is no authentication, personalization, or saved-articles feature yet.
+- Category routes use the current `/category=<name>` format for compatibility with the existing deployment.
+
+## API flow
+
+The browser never receives the Noozra API token:
+
+```txt
+Browser -> /api/articles|/api/search (React Router server route)
+        -> Noozra API (Authorization header added server-side)
 ```
 
-The containerized application can be deployed to any platform that supports Docker, including:
+## License
 
-- AWS ECS
-- Google Cloud Run
-- Azure Container Apps
-- Digital Ocean App Platform
-- Fly.io
-- Railway
-
-### DIY Deployment
-
-If you're familiar with deploying Node applications, the built-in app server is production-ready.
-
-Make sure to deploy the output of `npm run build`
-
-```
-├── package.json
-├── package-lock.json (or pnpm-lock.yaml, or bun.lockb)
-├── build/
-│   ├── client/    # Static assets
-│   └── server/    # Server-side code
-```
-
-## Styling
-
-This template comes with [Tailwind CSS](https://tailwindcss.com/) already configured for a simple default starting experience. You can use whatever CSS framework you prefer.
-
----
-
-Built with ❤️ using React Router.
+[MIT](./LICENSE)

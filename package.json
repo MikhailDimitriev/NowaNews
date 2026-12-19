@@ -1,7 +1,10 @@
 {
-  "name": "nodejs-practice",
+  "name": "nowanews",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
+  "description": "Responsive news aggregator built with React Router, TypeScript, Zustand and Tailwind CSS.",
+  "license": "MIT",
   "scripts": {
     "build": "react-router build",
     "dev": "react-router dev",
